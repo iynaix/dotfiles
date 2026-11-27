@@ -29,7 +29,7 @@
           pkief.material-icon-theme
           prisma.prisma
           rust-lang.rust-analyzer
-          supermaven.supermaven
+          # supermaven.supermaven
           tamasfe.even-better-toml
           usernamehw.errorlens
           vscodevim.vim
@@ -44,7 +44,7 @@
       custom.persist = {
         home.directories = [
           ".config/VSCodium"
-          ".supermaven"
+          # ".supermaven"
           ".vscode-oss"
         ];
       };

@@ -19,6 +19,7 @@
             enable = true;
             # hide the ugly semi-transparent box
             extraConfig = ''
+              editor_enabled: yes
               term_background: FF000000
               term_background_bright: FF000000
             '';

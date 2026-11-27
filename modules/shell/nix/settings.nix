@@ -123,7 +123,7 @@
 
     # never going to read html docs locally
     documentation = {
-      enable = false;
+      enable = true;
       doc.enable = false;
       man = {
         enable = true;

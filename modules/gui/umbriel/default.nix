@@ -7,7 +7,6 @@
       inputs,
       lib,
       pkgs,
-      system,
       user,
       ...
     }:
@@ -16,8 +15,6 @@
       umbrielWrapper = import ./_wrapper.nix { inherit inputs; };
     in
     {
-      imports = [ inputs.umbriel.nixosModules.default ];
-
       options.custom = {
         programs.umbriel = {
           settings = lib.mkOption {
@@ -33,7 +30,7 @@
           enable = true;
           package = umbrielWrapper.wrap {
             inherit pkgs;
-            package = inputs.umbriel.packages.${system}.default;
+            package = pkgs.umbriel;
             inherit (config.custom.programs.umbriel) settings;
 
             includeOptional = [

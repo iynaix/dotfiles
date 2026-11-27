@@ -105,6 +105,7 @@ let
             programs = {
               # bye bye nano
               nano.enable = false;
+              nh.enable = true;
             };
 
             # bye bye xterm

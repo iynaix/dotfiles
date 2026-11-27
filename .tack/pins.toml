@@ -56,18 +56,11 @@ url = "github:nix-community/nix-index-database"
 [inputs.nvf]
 url = "github:notashelf/nvf"
 
-[inputs.tack]
-url = "github:manic-systems/tack"
-
 [inputs.focal]
 url = "github:iynaix/focal"
 
 [inputs.wfetch]
 url = "github:iynaix/wfetch"
-
-[inputs.umbriel]
-url = "github:noctalia-dev/umbriel"
-submodules = true
 
 [inputs.lamina]
 url = "github:iynaix/lamina"

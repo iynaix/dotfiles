@@ -1,0 +1,4 @@
+# ignores for ripgrep
+
+.tack/default.nix
+.tack/pins.lock.json
