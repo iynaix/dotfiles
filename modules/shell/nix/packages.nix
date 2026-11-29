@@ -367,24 +367,6 @@
         '';
       };
 
-      # build iso images
-      nbuild-iso = lib.custom.writeShellApplicationCompletions pkgs {
-        name = "nbuild-iso";
-        runtimeInputs = [ pkgs.nixos-generators ];
-        text = /* sh */ ''
-          pushd ${dots} > /dev/null
-          nix build ".#nixosConfigurations.$1.config.system.build.isoImage"
-          popd > /dev/null
-        '';
-        completions.fish = /* fish */ ''
-          function _nbuild_iso
-            nix eval --impure --json --expr \
-              'with builtins.getFlake (toString ./.); builtins.attrNames nixosConfigurations' | \
-              ${lib.getExe pkgs.jq} -r '.[]' | grep iso
-            end
-            complete -c nbuild-iso -f -a '(_nbuild_iso)'
-        '';
-      };
       # list all packages
       pkgs-list = pkgs.writeShellApplication {
         name = "pkgs-list";
@@ -424,7 +406,6 @@
         nb-dependents
         nr
         nixpkgs-commits
-        nbuild-iso
         nix-eval-time
         nix-eval-flamegraph
         pkgs-list

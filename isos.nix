@@ -1,3 +1,6 @@
+# ISOs can be built with `nix build ".#nixosConfigurations.<HOST>.config.system.build.isoImage"`
+# ISOs can be quickly tested with `nixos-rebuild build-vm --flake .#<HOST>`
+
 {
   inputs,
   lib,
@@ -8,13 +11,13 @@ let
   system = "x86_64-linux";
   repo_url = "https://raw.githubusercontent.com/iynaix/dotfiles";
   mkIso =
-    nixpkgs: isoPath:
+    isoPath:
     # use the lib from the nixpkgs passed in, so the nixos version will be correct
-    nixpkgs.lib.nixosSystem {
+    inputs.nixpkgs.lib.nixosSystem {
       inherit system;
 
       modules = [
-        "${nixpkgs}/nixos/modules/installer/cd-dvd/${isoPath}.nix"
+        "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/${isoPath}.nix"
         (
           { config, pkgs, ... }:
           {
@@ -55,7 +58,10 @@ let
                   btop
                   eza
                   moor
+                  nattr
+                  ndepends
                   neovim-iynaix
+                  nwhich
                   ripgrep
                   tree
                   yazi
@@ -71,7 +77,6 @@ let
               shellAliases = {
                 cat = "bat";
                 ccat = "command cat";
-                eza = "eza '--icons' '--group-directories-first' '--header' '--octal-permissions' '--hyperlink'";
                 ls = "eza";
                 ll = "eza -l";
                 la = "eza -a";
@@ -81,6 +86,11 @@ let
                 neovim = "nvim";
                 v = "nvim";
               };
+
+              # do not autostart calameres, delete after the system path is setup
+              extraSetup = ''
+                rm -f $out/etc/xdg/autostart/calamares.desktop
+              '';
             };
 
             # use nmtui instead of wpa_supplicant for minimal iso
@@ -88,19 +98,21 @@ let
             networking.networkmanager.enable = true;
 
             # update greeting for iso to suggest networkmanager
-            services.getty.helpLine = ''
-              The "nixos" and "root" accounts have empty passwords.
+            services.getty.helpLine = lib.mkForce (
+              ''
+                The "nixos" and "root" accounts have empty passwords.
 
-              To log in over ssh you must set a password for either "nixos" or "root"
-              with `passwd` (prefix with `sudo` for "root"), or add your public key to
-              /home/nixos/.ssh/authorized_keys or /root/.ssh/authorized_keys.
+                To log in over ssh you must set a password for either "nixos" or "root"
+                with `passwd` (prefix with `sudo` for "root"), or add your public key to
+                /home/nixos/.ssh/authorized_keys or /root/.ssh/authorized_keys.
 
-              If you need a wireless connection, use `nmtui`.
-            ''
-            + lib.optionalString config.services.xserver.enable ''
-              Type `sudo systemctl start display-manager' to
-              start the graphical user interface.
-            '';
+                If you need a wireless connection, use `nmtui`.
+              ''
+              + lib.optionalString config.services.xserver.enable ''
+                Type `sudo systemctl start display-manager' to
+                start the graphical user interface.
+              ''
+            );
 
             programs = {
               # bye bye nano
@@ -129,20 +141,6 @@ let
             # quality of life
             nix = {
               package = pkgs.nixVersions.latest;
-              registry = {
-                nixos-unstable = {
-                  from = {
-                    type = "indirect";
-                    id = "nixos-unstable";
-                  };
-                  to = {
-                    type = "github";
-                    owner = "NixOS";
-                    repo = "nixpkgs";
-                    rev = "nixos-unstable";
-                  };
-                };
-              };
               settings = {
                 experimental-features = [
                   "nix-command"
@@ -157,6 +155,15 @@ let
                 ];
               };
             };
+
+            # following configuration is used only when building VMs with build-vm
+            virtualisation.vmVariant = {
+              virtualisation = {
+                diskSize = 1024 * 20; # in MiB
+                memorySize = 1024 * 16; # in MiB
+                cores = 8;
+              };
+            };
           }
         )
       ]
@@ -168,7 +175,7 @@ let
               self.packages.${pkgs.stdenv.hostPlatform.system}.kitty
             ];
 
-            etc = {
+            environment.etc = {
               # disable kwallet
               "kwalletrc".text = ''
                 [Wallet]
@@ -176,6 +183,9 @@ let
                 First Use=false
               '';
             };
+
+            # huge space savings
+            services.speechd.enable = lib.mkForce false;
 
             systemd.user.services.init-plasma-darkmode = lib.mkIf (lib.hasInfix "plasma" isoPath) {
               description = "Apply Breeze Dark theme on Plasma startup";
@@ -186,8 +196,16 @@ let
               path = [ pkgs.kdePackages.plasma-workspace ];
 
               script = ''
-                sleep 2
-                plasma-apply-lookandfeel -a org.kde.breezedark.desktop
+                # Wait for the Wayland socket to be available (max ~30 seconds)
+                for i in $(seq 1 30); do
+                  if [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; then
+                    break
+                  fi
+                  sleep 1
+                done
+
+                sleep 1
+
                 plasma-apply-desktoptheme breeze-dark
               '';
             };
@@ -196,7 +214,7 @@ let
     };
 in
 {
-  kde-iso = mkIso inputs.nixpkgs "installation-cd-graphical-calamares-plasma6";
-  minimal-iso = mkIso inputs.nixpkgs "installation-cd-minimal-combined";
-  cosmic-iso = mkIso inputs.nixpkgs "installation-cd-graphical-calamares-cosmic";
+  kde-iso = mkIso "installation-cd-graphical-calamares-plasma6";
+  minimal-iso = mkIso "installation-cd-minimal-combined";
+  cosmic-iso = mkIso "installation-cd-graphical-calamares-cosmic";
 }
