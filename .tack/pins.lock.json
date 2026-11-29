@@ -73,18 +73,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "905f3e6f1e78165e79457c0bbe7ec4b885a5fce1",
-    "narHash": "sha256-p1dA8lUFQTLJfDI2gaTZQ+CcMKw3nxvyHNbwpVMy2rY=",
-    "lastModified": 1795345257,
+    "rev": "c0407c1190fdae51c48d00ee363f04966700007d",
+    "narHash": "sha256-OWdmQ/qRxmV4mm77AD/uJapJo11rqtjVoB0IZKKG21U=",
+    "lastModified": 1795952626,
     "public": true
   },
   "nixos-hardware": {
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "ec39df522f291a1da3bee80d3ff67d99c57a17b0",
-    "narHash": "sha256-9QjYnidlKg7EtcPkr07D3epP7I1WuVBfA5nk47+I5dc=",
-    "lastModified": 1795690694,
+    "rev": "ea392e95934155edf72f1caece1d6ba4d05cbcbb",
+    "narHash": "sha256-cwreYPsXjb0jPbE1BJAugOc+xXi4UfH6U3WLJJ3NBdU=",
+    "lastModified": 1795958226,
     "public": true
   },
   "nixpkgs": {
@@ -163,9 +163,9 @@
     "type": "github",
     "owner": "BirdeeHub",
     "repo": "nix-wrapper-modules",
-    "rev": "dd4d2130b3e1df56837b11a9be025fcd2774030c",
-    "narHash": "sha256-F6ZSjFLSS6F3vv71/fIr7PLxQQZHuEcCIVBYDfIis2I=",
-    "lastModified": 1795484136,
+    "rev": "58ec472d2543308372934a74323efc0b5546922b",
+    "narHash": "sha256-99m27qaukQ/o9YZfuINO74MfK3lFk3+HesgvYATZeZI=",
+    "lastModified": 1795944429,
     "public": true
   },
   "yt-dlp": {

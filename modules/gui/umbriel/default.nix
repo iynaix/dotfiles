@@ -5,30 +5,21 @@
     {
       config,
       inputs,
-      lib,
       pkgs,
       user,
       ...
     }:
-    let
-      tomlFormat = pkgs.formats.toml { };
-      umbrielWrapper = import ./_wrapper.nix { inherit inputs; };
-    in
     {
       options.custom = {
         programs.umbriel = {
-          settings = lib.mkOption {
-            inherit (tomlFormat) type;
-            default = { };
-            description = "Configuration for umbriel";
-          };
+          inherit (inputs.wrappers.wrappers.umbriel.wrapperOptions) settings;
         };
       };
 
       config = {
         programs.umbriel = {
           enable = true;
-          package = umbrielWrapper.wrap {
+          package = inputs.wrappers.wrappers.umbriel.wrap {
             inherit pkgs;
             package = pkgs.umbriel;
             inherit (config.custom.programs.umbriel) settings;
