@@ -7,8 +7,13 @@
       services.accounts-daemon.enable = true;
 
       # setup user avatar
-      systemd.tmpfiles.rules = [
-        "f+ /var/lib/AccountsService/users/${user} 0600 root root - [User]\\nIcon=${./avatar.png}\\n"
-      ];
+      systemd.tmpfiles.settings = {
+        "iynaix-user-avatar"."/var/lib/AccountsService/users/${user}"."f+" = {
+          mode = "0600";
+          user = "root";
+          group = "root";
+          argument = "[User]\\nIcon=${./avatar.png}\\n";
+        };
+      };
     };
 }

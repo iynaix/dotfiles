@@ -143,12 +143,23 @@
       systemBuilderCommands = "ln -s ${self.sourceInfo.outPath} $out/src";
     };
 
-    systemd.tmpfiles.rules = [
+    systemd.tmpfiles.settings = {
       # cleanup nixpkgs-review cache on boot
-      "D! /home/${user}/.cache/nixpkgs-review 1755 ${user} users 5d"
+      "iynaix-nixpkgs-review"."/home/${user}/.cache/nixpkgs-review"."D!" = {
+        mode = "1755";
+        inherit user;
+        group = "users";
+        age = "5d";
+      };
+
       # cleanup channels so nix stops complaining
-      "D! /nix/var/nix/profiles/per-user/root 1755 root root 1d"
-    ];
+      "iynaix-nix-profiles-channels"."/nix/var/nix/profiles/per-user/root"."D!" = {
+        mode = "1755";
+        user = "root";
+        group = "root";
+        age = "1d";
+      };
+    };
 
     custom.persist = {
       root = {

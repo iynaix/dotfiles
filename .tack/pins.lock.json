@@ -64,9 +64,9 @@
     "type": "github",
     "owner": "fzakaria",
     "repo": "nixpkgs-multiverse",
-    "rev": "9fc567f9c266f3bec4f567616acd945ce860daab",
-    "narHash": "sha256-w6olscQPBLW5nL0sSXRNcMiJIbDQlFOnduqfweLy58Y=",
-    "lastModified": 1795908769,
+    "rev": "14c5f364e49d7be945db488624a8a003f724240f",
+    "narHash": "sha256-4ZOCrZNY0BVhUAd1QmE4D3A4t8DvcI2LflYMu1NEjNA=",
+    "lastModified": 1795992158,
     "public": true
   },
   "nix-index-database": {
@@ -89,10 +89,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst?lastModified=1795761588&rev=78cc855faf4382e44b781c23bf9f456b924ef0e2",
-    "rev": "78cc855faf4382e44b781c23bf9f456b924ef0e2",
-    "narHash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk=",
-    "lastModified": 1795761588
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1132319.e713fda5ec9f/nixexprs.tar.zst?lastModified=1795911899&rev=e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "rev": "e713fda5ec9fad59317d86214b1ee646a11896ea",
+    "narHash": "sha256-SBSMjrMszjivAkz/ppocNu6AF7GIxCeLJvV/V5C1fTg=",
+    "lastModified": 1795911899
   },
   "nvf": {
     "type": "github",
@@ -128,11 +128,11 @@
   },
   "scalpel": {
     "type": "fixed",
-    "url": "https://github.com/scalpelpoe/scalpel/releases/download/v1.0.6/Scalpel.AppImage",
-    "sha256": "sha256-YfCvWCrwOWCYmcXGEraleF/QNoOEsZqg70vtjspQPVQ=",
+    "url": "https://github.com/scalpelpoe/scalpel/releases/download/v1.0.7/Scalpel.AppImage",
+    "sha256": "sha256-WyLajsf70MPaum4lvzB7c/tq1/Oy/FtRPv0HYpVwRws=",
     "unpack": "file",
-    "tag": "v1.0.6",
-    "version": "1.0.6"
+    "tag": "v1.0.7",
+    "version": "1.0.7"
   },
   "sops-nix": {
     "type": "github",

@@ -23,11 +23,18 @@
       "/etc/nixos" = "/persist/home/${user}/projects/dotfiles";
     };
 
-    # create symlinks
-    systemd.tmpfiles.rules = [
+    systemd.tmpfiles.settings = {
       # cleanup systemd coredumps once a week
-      "D! /var/lib/systemd/coredump root root 7d"
-    ]
-    ++ (lib.mapAttrsToList (dest: src: "L+ ${dest} - - - - ${src}") config.custom.symlinks);
+      "iynaix-systemd-coredump"."/var/lib/systemd/coredump"."D!" = {
+        user = "root";
+        group = "root";
+        age = "7d";
+      };
+
+      # create symlinks
+      "iynaix-symlinks" = lib.mapAttrs (_dest: src: {
+        "L+".argument = src;
+      }) config.custom.symlinks;
+    };
   };
 }
