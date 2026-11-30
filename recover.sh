@@ -17,6 +17,35 @@ function yesno() {
     done
 }
 
+# select_from_list "Prompt text" item1 item2 item3 ...
+# Prints the selected item to stdout. Menu and prompts go to stderr.
+select_from_list() {
+    local prompt="$1"
+    shift
+    local items=("$@")
+    local selection
+
+    if [ "${#items[@]}" -eq 0 ]; then
+        echo "No items provided for selection" >&2
+        return 1
+    fi
+
+    echo -e "\n$prompt\n" >&2
+    for i in "${!items[@]}"; do
+        printf "%d) %s\n" $((i + 1)) "${items[i]}" >&2
+    done
+
+    while true; do
+        echo "" >&2
+        read -rp "Enter a number (1-${#items[@]}): " selection
+        if [[ "$selection" =~ ^[0-9]+$ ]] && ((selection >= 1 && selection <= ${#items[@]})); then
+            printf '%s\n' "${items[selection - 1]}"
+            return 0
+        fi
+        echo "Invalid selection. Please enter a number between 1 and ${#items[@]}." >&2
+    done
+}
+
 BOOTDISK=$(readlink -f /dev/disk/by-label/NIXBOOT)
 reformat_boot=$(yesno "Reformat boot?")
 if [[ $reformat_boot == "y" ]]; then
@@ -46,42 +75,37 @@ sudo mount --mkdir -t zfs zroot/nix /mnt/nix
 sudo mount --mkdir -t zfs zroot/persist /mnt/persist
 sudo mount --mkdir -t zfs zroot/cache /mnt/cache
 
-# Get repo to install from
-read -rp "Enter flake URL (default: github:iynaix/dotfiles): " repo
-repo="${repo:-github:iynaix/dotfiles}"
+# restore from local generation / remote repo
+restore_type=$(select_from_list "Restore from:" "Local Generation" "Remote Repository")
 
-# qol for iynaix os
-if [[ $repo == "github:iynaix/dotfiles" ]]; then
-    hosts=("desktop" "framework" "xps" "vm" "vm")
+if [[ $restore_type == "Local Generation" ]]; then
+    profiles_dir="/mnt/nix/var/nix/profiles"
 
-    echo "Available hosts:"
-    for i in "${!hosts[@]}"; do
-        printf "%d) %s\n" $((i+1)) "${hosts[i]}"
-    done
+    # get list of generations and prompt user
+    mapfile -t generations < <(sudo nix-env --list-generations --profile "$profiles_dir/system" | tac)
+    sel=$(select_from_list "Available generations:" "${generations[@]}") || exit 1
+    generation_dir=$(readlink -f "$profiles_dir/system-${sel%% *}-link")
 
-    while true; do
-        echo ""
-        read -rp "Enter the number of the host to install: " selection
-        if [[ "$selection" =~ ^[0-9]+$ ]] && [ "$selection" -ge 1 ] && [ "$selection" -le ${#hosts[@]} ]; then
-            host="${hosts[$selection-1]}"
-            break
-        else
-            echo "Invalid selection. Please enter a number between 1 and ${#hosts[@]}."
-        fi
-    done
+    echo "Re-installing NixOS"
+    sudo nixos-install --no-root-password --option extra-experimental-features "pipe-operators" --system "$generation_dir"
 else
-    read -rp "Which host to install?" host
-fi
+    # Get repo to install from
+    read -rp "Enter flake URL (default: github:iynaix/dotfiles): " repo
+    repo="${repo:-github:iynaix/dotfiles}"
 
-# Get git rev
-read -rp "Enter git rev for flake (default: main): " git_rev
+    # QOL for iynaix os
+    if [[ $repo == "github:iynaix/dotfiles" ]]; then
+        hosts=("desktop" "framework" "xps" "vm")
+        host=$(select_from_list "Available hosts:" "${hosts[@]}")
+    else
+        read -rp "Which host to install?" host
+    fi
 
-echo "Re-installing NixOS"
-if [[ $repo == "github:iynaix/dotfiles" ]]; then
-    # root password is irrelevant if initialPassword is set in the config
+    # Get git rev
+    read -rp "Enter git rev for flake (default: main): " git_rev
+
+    echo "Re-installing NixOS"
     sudo nixos-install --no-root-password --option extra-experimental-features "pipe-operators" --flake "$repo/${git_rev:-main}#$host" --option tarball-ttl 0
-else
-    sudo nixos-install --option extra-experimental-features "pipe-operators" --flake "$repo/${git_rev:-main}#$host" --option tarball-ttl 0
 fi
 
 # mark zroot as clean

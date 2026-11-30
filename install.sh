@@ -17,8 +17,37 @@ function yesno() {
     done
 }
 
+# select_from_list "Prompt text" item1 item2 item3 ...
+# Prints the selected item to stdout. Menu and prompts go to stderr.
+select_from_list() {
+    local prompt="$1"
+    shift
+    local items=("$@")
+    local selection
+
+    if [ "${#items[@]}" -eq 0 ]; then
+        echo "No items provided for selection" >&2
+        return 1
+    fi
+
+    echo -e "\n$prompt\n" >&2
+    for i in "${!items[@]}"; do
+        printf "%d) %s\n" $((i + 1)) "${items[i]}" >&2
+    done
+
+    while true; do
+        echo "" >&2
+        read -rp "Enter a number (1-${#items[@]}): " selection
+        if [[ "$selection" =~ ^[0-9]+$ ]] && ((selection >= 1 && selection <= ${#items[@]})); then
+            printf '%s\n' "${items[selection - 1]}"
+            return 0
+        fi
+        echo "Invalid selection. Please enter a number between 1 and ${#items[@]}." >&2
+    done
+}
+
 cat << Introduction
-The *entire* disk will be formatted with a 1GB boot partition
+The *ENTIRE* disk will be formatted with a 1GB boot partition
 (labelled NIXBOOT), 16GB of swap, and the rest allocated to ZFS.
 
 The following ZFS datasets will be created:
@@ -68,27 +97,10 @@ else
     # listing with the standard lsblk to help with viewing partitions
     lsblk
 
-    # Get the list of disks
+    # Get the list of disks and prompt user
     mapfile -t disks < <(lsblk -ndo NAME,SIZE,MODEL)
-
-    echo -e "\nAvailable disks:\n"
-    for i in "${!disks[@]}"; do
-        printf "%d) %s\n" $((i+1)) "${disks[i]}"
-    done
-
-    # Get user selection
-    while true; do
-        echo ""
-        read -rp "Enter the number of the disk to install to: " selection
-        if [[ "$selection" =~ ^[0-9]+$ ]] && [ "$selection" -ge 1 ] && [ "$selection" -le ${#disks[@]} ]; then
-            break
-        else
-            echo "Invalid selection. Please try again."
-        fi
-    done
-
-    # Get the selected disk
-    DISK="/dev/$(echo "${disks[$selection-1]}" | awk '{print $1}')"
+    sel=$(select_from_list "Available disks:" "${disks[@]}") || exit 1
+    DISK="/dev/${sel%% *}"
 fi
 
 # if disk contains "nvme", append "p" to partitions
@@ -107,7 +119,7 @@ echo "SWAP Partition: $SWAPDISK"
 echo "ZFS Partition: $ZFSDISK"
 
 echo ""
-do_format=$(yesno "This irreversibly formats the entire disk. Are you sure?")
+do_format=$(yesno "This irreversibly formats the *ENTIRE* disk. Are you sure?")
 if [[ $do_format == "n" ]]; then
     exit
 fi
@@ -201,22 +213,7 @@ repo="${repo:-github:iynaix/dotfiles}"
 # only relevant for IynaixOS
 if [[ $repo == "github:iynaix/dotfiles" ]]; then
     hosts=("desktop" "framework" "xps" "vm")
-
-    echo "Available hosts:"
-    for i in "${!hosts[@]}"; do
-        printf "%d) %s\n" $((i+1)) "${hosts[i]}"
-    done
-
-    while true; do
-        echo ""
-        read -rp "Enter the number of the host to install: " selection
-        if [[ "$selection" =~ ^[0-9]+$ ]] && [ "$selection" -ge 1 ] && [ "$selection" -le ${#hosts[@]} ]; then
-            host="${hosts[$selection-1]}"
-            break
-        else
-            echo "Invalid selection. Please enter a number between 1 and ${#hosts[@]}."
-        fi
-    done
+    host=$(select_from_list "Available hosts:" "${hosts[@]}")
 else
     # non IynaixOS, prompt for host
     read -rp "Which host to install?" host
