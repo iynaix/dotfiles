@@ -84,7 +84,8 @@ if [[ $restore_type == "Local Generation" ]]; then
     # get list of generations and prompt user
     mapfile -t generations < <(sudo nix-env --list-generations --profile "$profiles_dir/system" | tac)
     sel=$(select_from_list "Available generations:" "${generations[@]}") || exit 1
-    generation_dir=$(readlink -f "$profiles_dir/system-${sel%% *}-link")
+    gen_num=$(awk '{print $1}' <<<"$sel") # ignore leading space
+    generation_dir="$profiles_dir/system-${gen_num}-link"
 
     echo "Re-installing NixOS"
     sudo nixos-install --no-root-password --option extra-experimental-features "pipe-operators" --system "$generation_dir"

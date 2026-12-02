@@ -33,7 +33,7 @@
           dconf write "/org/gnome/desktop/interface/cursor-theme" "'$THEME_NAME'"
 
           # update umbriel with cursor
-          umbriel config input.cursor.theme "$THEME_NAME"
+          umbriel config set "input.cursor.theme" "\"$THEME_NAME\""
         '';
       };
     };

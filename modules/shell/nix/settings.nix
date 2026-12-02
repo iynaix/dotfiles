@@ -16,13 +16,11 @@
     environment = {
       systemPackages = with pkgs; [
         nil
-        nix-init
         nix-output-monitor
         nix-graph
         nix-update
         nixd
         nixfmt-rs
-        nixpkgs-review
       ];
 
       shellAliases = {

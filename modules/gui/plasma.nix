@@ -8,6 +8,8 @@
         desktopManager.plasma6.enable = true;
 
         displayManager.defaultSession = lib.mkForce "plasma";
+
+        speechd.enable = lib.mkForce false;
       };
 
       # set dark theme, adapted from plasma-manager

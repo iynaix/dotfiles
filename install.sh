@@ -153,13 +153,11 @@ fi
 
 echo "Creating base zpool"
 sudo zpool create -f \
-    -o ashift=12 \
     -o autotrim=on \
     -O compression=zstd \
     -O acltype=posixacl \
-    -O atime=off \
     -O xattr=sa \
-    -O normalization=formD \
+    -O atime=off \
     -O mountpoint=none \
     "${encryption_options[@]}" \
     zroot "$ZFSDISK"

@@ -20,6 +20,9 @@ let
         "${inputs.nixpkgs}/nixos/modules/installer/cd-dvd/${isoPath}.nix"
         (
           { config, pkgs, ... }:
+          let
+            pkgsCustom = self.packages.${pkgs.stdenv.hostPlatform.system};
+          in
           {
             # add memtest to the boot menu
             boot.loader.grub.memtest86.enable = true;
@@ -51,7 +54,7 @@ let
                       "sh <(curl -L ${repo_url}/main/recover.sh)";
                   })
                 ]
-                ++ (with self.packages.${pkgs.stdenv.hostPlatform.system}; [
+                ++ (with pkgsCustom; [
                   # custom packages
                   bat
                   batman
@@ -114,7 +117,14 @@ let
               ''
             );
 
+            # set fish as the default shell
+            users.users.nixos.shell = pkgsCustom.fish;
+
             programs = {
+              fish = {
+                enable = true;
+                package = pkgsCustom.fish;
+              };
               # bye bye nano
               nano.enable = false;
               nh.enable = true;
@@ -134,8 +144,8 @@ let
             };
             systemd.services.sshd.wantedBy = lib.mkForce [ "multi-user.target" ];
             users.users.root.openssh.authorizedKeys.keyFiles = [
-              ./modules/id_rsa.pub
-              ./modules/id_ed25519.pub
+              ./modules/security/id_rsa.pub
+              ./modules/security/id_ed25519.pub
             ];
 
             # quality of life
@@ -170,10 +180,58 @@ let
       ++
         # for the plasma iso
         (lib.optional (lib.hasInfix "plasma" isoPath) (
-          { pkgs, ... }: {
+          { pkgs, ... }:
+          let
+            pkgsCustom = self.packages.${pkgs.stdenv.hostPlatform.system};
+            openDotfiles = pkgs.symlinkJoin {
+              name = "dotfiles";
+              paths = [
+                (pkgs.writeShellScriptBin "open-dotfiles" ''
+                  # Finds first executable browser in a colon-separated list.
+                  # (see how xdg-open defines BROWSER)
+                  browser="$(
+                    IFS=: ; for b in $BROWSER; do
+                      [ -n "$(type -P "$b" || true)" ] && echo "$b" && break
+                    done
+                  )"
+                  if [ -z "$browser" ]; then
+                    browser="$(type -P xdg-open || true)"
+                    if [ -z "$browser" ]; then
+                      browser="${pkgs.w3m-nographics}/bin/w3m"
+                    fi
+                  fi
+                  exec "$browser"  "https://github.com/iynaix/dotfiles";
+                '')
+                (pkgs.makeDesktopItem {
+                  name = "dotfiles";
+                  desktopName = "dotfiles";
+                  genericName = "dotfiles";
+                  comment = "View iynaix's dotfiles in a web browser";
+                  icon = "nix-snowflake";
+                  exec = "open-dotfiles";
+                  categories = [ "System" ];
+                })
+              ];
+            };
+          in
+          {
             environment.systemPackages = [
-              self.packages.${pkgs.stdenv.hostPlatform.system}.kitty
+              pkgsCustom.kitty
+              openDotfiles
+              # autostart kitty
+              (pkgs.makeAutostartItem {
+                name = "kitty";
+                package = pkgsCustom.kitty;
+              })
             ];
+
+            # add kitty shortcut to desktop
+            systemd.tmpfiles.settings."10-installer-desktop" = {
+              "/home/nixos/Desktop/kitty.desktop"."L+".argument =
+                "${pkgs.kitty}/share/applications/kitty.desktop";
+              "/home/nixos/Desktop/dotfiles.desktop"."L+".argument =
+                "${openDotfiles}/share/applications/dotfiles.desktop";
+            };
 
             environment.etc = {
               # disable kwallet
@@ -182,6 +240,20 @@ let
                 Enabled=false
                 First Use=false
               '';
+            };
+
+            programs.dconf = {
+              enable = true;
+              profiles.user.databases = [
+                {
+                  settings = {
+                    # gtk related settings
+                    "org/gnome/desktop/interface" = {
+                      color-scheme = "prefer-dark"; # set dark theme (for firefox etc)
+                    };
+                  };
+                }
+              ];
             };
 
             # huge space savings
@@ -216,5 +288,5 @@ in
 {
   kde-iso = mkIso "installation-cd-graphical-calamares-plasma6";
   minimal-iso = mkIso "installation-cd-minimal-combined";
-  cosmic-iso = mkIso "installation-cd-graphical-calamares-cosmic";
+  # cosmic-iso = mkIso "installation-cd-graphical-calamares-cosmic";
 }

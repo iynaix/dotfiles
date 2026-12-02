@@ -18,6 +18,12 @@ patcher.patch unpatchedInputs {
       url = "https://github.com/NixOS/nixpkgs/commit/477a86df848b03eef447a06f0fd505ed2f10375d.patch";
       hash = "sha256-GeCd7EPZwvP79tc9Ss2hD/WIOfq/7XSo27WLn/z+2HQ=";
     })
+
+    # zfs_2_4: 2.4.4 -> 2.4.5
+    (patcher.fetchpatch {
+      url = "https://github.com/NixOS/nixpkgs/pull/597283.patch";
+      hash = "sha256-5S5zuY4H5AL0+aUtI0ZNVTD+YRV5uCfPPK17Jbc6Spc=";
+    })
   ];
 
   wrappers = [

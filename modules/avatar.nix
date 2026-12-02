@@ -12,7 +12,10 @@
           mode = "0600";
           user = "root";
           group = "root";
-          argument = "[User]\\nIcon=${./avatar.png}\\n";
+          argument = ''
+            [User]
+            Icon=${./avatar.png}
+          '';
         };
       };
     };
