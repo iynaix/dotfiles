@@ -14,11 +14,16 @@
           batman
         ];
 
-        # NOTE: requires https://github.com/BirdeeHub/nix-wrapper-modules/pull/583 to be merged!
-        passthru.abbreviations = {
-          "--help" = {
-            expansion = "--help | bat --plain --language=help";
-            position = "anywhere";
+        passthru = {
+          shellAliases = {
+            cat = "bat";
+            ccat = "command cat";
+          };
+          abbreviations = {
+            "--help" = {
+              expansion = "--help | bat --plain --language=help";
+              position = "anywhere";
+            };
           };
         };
       };

@@ -43,15 +43,12 @@
             pkgs.zoxide
           ];
 
-        # NOTE: this relies on https://github.com/BirdeeHub/nix-wrapper-modules/pull/583 being patched in
         # create the shell abbrs from passthru.shellAliases in runtimePkgs
         abbreviations = {
           ":e" = "nvim";
           ":q" = "exit";
           ":wq" = "exit";
           c = "clear";
-          cat = "bat";
-          ccat = "command cat";
           cp = "cp -ri";
           crate = "cargo";
           isodate = "date -u '+%Y-%m-%dT%H:%M:%SZ'";
@@ -69,6 +66,11 @@
           sl = "ls";
           v = "nvim";
           w = "watch -cn1 -x cat";
+
+          # nix aliases
+          nfl = "nix flake lock";
+          nsh = "nix-shell --command fish -p";
+          nshp = "nix-shell --pure --command fish -p";
 
           # zoxide included in runtimePkgs
           z = "zoxide query -i";

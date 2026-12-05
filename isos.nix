@@ -78,13 +78,6 @@ let
               };
 
               shellAliases = {
-                cat = "bat";
-                ccat = "command cat";
-                ls = "eza";
-                ll = "eza -l";
-                la = "eza -a";
-                lla = "eza -la";
-                y = "yazi";
                 nano = "nvim";
                 neovim = "nvim";
                 v = "nvim";
@@ -225,6 +218,7 @@ let
                 name = "kitty";
                 package = pkgsCustom.kitty;
               })
+              pkgs.wl-clipboard # for wl-copy
             ];
 
             # add kitty shortcut to desktop
@@ -265,6 +259,7 @@ let
               description = "Apply Breeze Dark theme on Plasma startup";
               wantedBy = [ "graphical-session.target" ];
               partOf = [ "graphical-session.target" ];
+              after = [ "graphical-session.target" ];
 
               # Ensure plasma-apply tools are available in the path
               path = [ pkgs.kdePackages.plasma-workspace ];

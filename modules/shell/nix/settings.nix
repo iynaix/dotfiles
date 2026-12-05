@@ -22,12 +22,6 @@
         nixd
         nixfmt-rs
       ];
-
-      shellAliases = {
-        nfl = "nix flake lock";
-        nsh = "nix-shell --command fish -p";
-        nshp = "nix-shell --pure --command fish -p";
-      };
     };
 
     programs = {
