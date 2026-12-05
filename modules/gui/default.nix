@@ -12,8 +12,10 @@
     }:
     {
       options.custom = {
-        lock.enable = lib.mkEnableOption "screen locking of host" // {
-          default = builtins.elem "laptop" tags;
+        security = {
+          lock.enable = lib.mkEnableOption "screen locking of host" // {
+            default = builtins.elem "laptop" tags;
+          };
         };
 
         nixJson = lib.mkOption {

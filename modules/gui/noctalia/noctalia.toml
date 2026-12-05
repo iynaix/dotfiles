@@ -42,6 +42,7 @@ behavior_order = ["idle-behavior", "lock-and-suspend"]
 auto_locate = true
 
 [lockscreen]
+allow_empty_password = true
 fingerprint = false
 blur_intensity = 0.0
 tint_intensity = 0.3
@@ -147,7 +148,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
-builtin_ids = ["btop", "cava", "kitty", "luciole", "umbriel"]
+builtin_ids = ["btop", "cava", "kitty", "umbriel"]
 community_ids = ["yazi", "zathura"]
 
 [wallpaper]

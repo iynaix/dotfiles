@@ -46,13 +46,14 @@
 
             ${copy ".ssh/"}
             ${copy ".config/sops/age/"}
+            ${copy ".config/Yubico"}
           '';
       };
     in
     {
       sops = {
         # to edit secrets file, run "sops modules/hosts/secrets.json"
-        defaultSopsFile = ./hosts/secrets.json;
+        defaultSopsFile = ../hosts/secrets.json;
         useSystemdActivation = true;
 
         # use full path to persist as the secrets activation script runs at the start

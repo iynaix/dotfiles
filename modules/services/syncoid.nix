@@ -7,8 +7,10 @@
       # allow syncoid to ssh into NAS
       users.users = {
         syncoid.openssh.authorizedKeys.keyFiles = [
-          ../id_rsa.pub
-          ../id_ed25519.pub
+          ../security/id_ed25519_sk-yk-5a-nano-2026-12-05.pub
+          ../security/id_ed25519_sk-yk-5c-2026-12-05.pub
+          ../security/id_ed25519_sk-yk-5c-nfc-alpha-2026-12-05.pub
+          ../security/id_ed25519_sk-yk-5c-nfc-beta-2026-12-05.pub
         ];
       };
 

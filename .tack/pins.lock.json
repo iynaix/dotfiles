@@ -36,11 +36,11 @@
   },
   "helium": {
     "type": "fixed",
-    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.6.1/helium-0.22.6.1-x86_64.AppImage",
-    "sha256": "sha256-igTIFI/5VN06p2iy7KFdnikytov88cV7QGQebXlBcM8=",
+    "url": "https://github.com/imputnet/helium-linux/releases/download/0.22.7.1/helium-0.22.7.1-x86_64.AppImage",
+    "sha256": "sha256-3j75w3LG5p3eQM7SW8eG/z0/HmMDjElBF4wHDYqscD8=",
     "unpack": "file",
-    "tag": "0.22.6.1",
-    "version": "0.22.6.1"
+    "tag": "0.22.7.1",
+    "version": "0.22.7.1"
   },
   "hjem": {
     "type": "github",
@@ -63,9 +63,9 @@
     "type": "github",
     "owner": "fzakaria",
     "repo": "nixpkgs-multiverse",
-    "rev": "00ce81a0c180258184aa804344bf4657e2f9d198",
-    "narHash": "sha256-ZIhF82H9Woj2JTdy2J1x8QLv19HQYjUFR9fQ+qCg7T8=",
-    "lastModified": 1796342257,
+    "rev": "93e8c9194b492ad752de92f9f32fc364e051db65",
+    "narHash": "sha256-KeWjz830XYrX5y/p2mGfqN2ntgPzhizi7FDpKh9RFGs=",
+    "lastModified": 1796363139,
     "public": true
   },
   "nix-index-database": {

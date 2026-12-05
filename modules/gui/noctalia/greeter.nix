@@ -10,7 +10,7 @@
     }:
     {
       # block other ttys from autologin when bypassed from lockscreen
-      services.getty.autologinUser = lib.mkIf (!config.custom.lock.enable) user;
+      services.getty.autologinUser = lib.mkIf (!config.custom.security.lock.enable) user;
 
       # NOTE: using patches to the nixos module for autologin, default session
       services.displayManager = {
@@ -29,6 +29,10 @@
           };
 
           settings = {
+            auth = {
+              allow_empty_password = true;
+            };
+
             appearance = {
               hide_logo = true;
               password_style = "random";

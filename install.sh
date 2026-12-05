@@ -233,6 +233,8 @@ if [[ $repo == "github:iynaix/dotfiles" ]]; then
 
     IP_ADDR=$(ifconfig | awk '/inet / && !/127.0.0.1/ {print $2; exit}')
     echo "The IP address of this host is $IP_ADDR"
+
+    echo "NOTE: Create / copy '~/.config/Yubico/u2f_keys' on initial boot, sudo will not function without it!"
 fi
 
 echo "Exporting pool"

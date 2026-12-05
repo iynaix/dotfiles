@@ -75,7 +75,7 @@
                 background_radius = 32.0;
                 input_opacity = 1.0;
                 input_radius = 0.0;
-                layout = "regular";
+                layout = "compact";
                 show_caps_lock = true;
                 show_keyboard_layout = false;
                 show_login_button = false;

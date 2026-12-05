@@ -1,0 +1,60 @@
+# reference: https://wiki.nixos.org/wiki/Yubikey
+{
+  config,
+  lib,
+  user,
+  ...
+}:
+{
+  options.custom = {
+    security = {
+      yubikeyOnlyAuth = lib.mkEnableOption "yubikey only, disables unix auth entirely" // {
+        default = false;
+      };
+    };
+  };
+
+  config =
+    let
+      inherit (config.custom.security) yubikeyOnlyAuth;
+    in
+    {
+      # setup keys for sudo / run0
+      # nix-shell -p pam_u2f
+      # mkdir -p ~/.config/Yubico
+      # pamu2fcfg > ~/.config/Yubico/u2f_keys
+      # add another yubikey (optional): pamu2fcfg -n >> ~/.config/Yubico/u2f_keys
+      security.pam = {
+        services = {
+          login = {
+            u2f.enable = true;
+            unixAuth = !yubikeyOnlyAuth;
+          };
+          # NOTE: sudo is configured even though run0 is used so if I ever switch back to sudo,
+          # I don't have to remember to do anything
+          sudo = {
+            u2f.enable = true;
+            unixAuth = !yubikeyOnlyAuth;
+          };
+          # alternative for using run0 instead of sudo
+          polkit-1 = {
+            u2f.enable = true;
+            unixAuth = !yubikeyOnlyAuth;
+          };
+        };
+
+        # informs that u2f device needs to be used, instead of empty prompt
+        u2f.settings = {
+          # set origin and appid to be the same on all machines, if not the keys have to be generated per host
+          appid = "pam://${user}";
+          origin = "pam://${user}";
+          # informs that u2f device needs to be used, instead of empty prompt
+          cue = true;
+        };
+      };
+
+      custom.persist.home = {
+        directories = [ ".config/Yubico" ];
+      };
+    };
+}

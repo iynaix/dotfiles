@@ -144,8 +144,10 @@ let
             };
             systemd.services.sshd.wantedBy = lib.mkForce [ "multi-user.target" ];
             users.users.root.openssh.authorizedKeys.keyFiles = [
-              ./modules/security/id_rsa.pub
-              ./modules/security/id_ed25519.pub
+              ./modules/security/id_ed25519_sk-yk-5a-nano-2026-12-05.pub
+              ./modules/security/id_ed25519_sk-yk-5c-2026-12-05.pub
+              ./modules/security/id_ed25519_sk-yk-5c-nfc-alpha-2026-12-05.pub
+              ./modules/security/id_ed25519_sk-yk-5c-nfc-beta-2026-12-05.pub
             ];
 
             # quality of life

@@ -13,7 +13,7 @@
         name = "lock";
         runtimeInputs = [ config.programs.noctalia.package ];
         text = /* sh */ ''
-          ${lib.optionalString config.custom.lock.enable "noctalia msg session lock-and-suspend"}
+          ${lib.optionalString config.custom.security.lock.enable "noctalia msg session lock-and-suspend"}
           # sometimes noctalia msg dpms-off can fail, call umbriel directly
           if [ "$XDG_CURRENT_DESKTOP" == "umbriel" ]; then
             umbriel msg dpms-off
@@ -42,7 +42,7 @@
 
             idle.behavior.lock-and-suspend = {
               action = "lock_and_suspend";
-              enabled = config.custom.lock.enable;
+              enabled = config.custom.security.lock.enable;
               timeout = 5 * 60.0 + 10.0;
             };
 
