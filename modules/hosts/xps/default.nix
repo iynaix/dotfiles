@@ -2,8 +2,15 @@
   hosts = [ "xps" ];
 
   config =
-    { config, lib, ... }:
     {
+      config,
+      inputs,
+      lib,
+      ...
+    }:
+    {
+      imports = [ inputs.nixos-hardware.nixosModules.dell-xps-13-9343 ];
+
       custom = {
         hardware = {
           monitors = [
