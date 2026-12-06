@@ -1,6 +1,8 @@
 {
   enabled = false;
 
+  tags = [ "laptop" ];
+
   config = { lib, ... }: {
     boot.initrd.luks.devices = {
       cryptroot = {

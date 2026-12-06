@@ -18,7 +18,6 @@ itertools.workspace = true
 jiff.workspace = true
 serde.workspace = true
 serde_json.workspace = true
-wallust_themes = "1.1.0"
 
 [build-dependencies]
 clap.workspace = true

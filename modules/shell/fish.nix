@@ -67,11 +67,6 @@
           v = "nvim";
           w = "watch -cn1 -x cat";
 
-          # nix aliases
-          nfl = "nix flake lock";
-          nsh = "nix-shell --command fish -p";
-          nshp = "nix-shell --pure --command fish -p";
-
           # zoxide included in runtimePkgs
           z = "zoxide query -i";
 

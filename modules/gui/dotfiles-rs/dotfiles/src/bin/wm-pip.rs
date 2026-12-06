@@ -37,30 +37,17 @@ fn umbriel_pip() -> Result<()> {
         command_args!(
             "umbriel",
             "msg",
-            // format!("window-set-primary-extent:{delta_w}")
             "window-modify-width-right",
             delta_w.to_string()
         )
         .execute()?;
 
+        // TODO: setting the height seems to be bugged
         command_args!(
             "umbriel",
             "msg",
-            // format!("window-set-secondary-extent:{delta_h}")
             "window-modify-height-down",
             delta_h.to_string()
-        )
-        .execute()?;
-
-        command_args!(
-            "umbriel",
-            "msg",
-            "window-move-to",
-            "bottom_right",
-            PADDING.to_string(),
-            PADDING.to_string(),
-            "--window",
-            focused.id
         )
         .execute()?;
     }

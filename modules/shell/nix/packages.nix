@@ -277,6 +277,25 @@
         text = /* sh */ "nixpkgs-review rev HEAD";
       };
 
+      # nix shell wrapper
+      nsh = pkgs.writeShellApplication {
+        name = "nsh";
+        text = /* sh */ ''
+          if [ "$#" -eq 0 ]; then
+            echo "Usage: nsh <pkg> [pkg...]" >&2
+            exit 1
+          fi
+
+          installables=""
+          for pkg in "$@"; do
+            case "$pkg" in
+              *:*) installables="$installables $pkg" ;;
+              *)   installables="$installables nixpkgs#$pkg" ;;
+            esac
+          done
+        '';
+      };
+
       # build and run local package if possible, otherwise run from nixpkgs
       nr = pkgs.writeShellApplication {
         name = "nr";
@@ -396,27 +415,28 @@
     in
     {
       environment.systemPackages = [
-        nix-init'
-        nixpkgs-review'
-        nfu
-        ngeneration
-        ngc
-        nrepl
         nb
         nb-dependents
-        nr
-        nixpkgs-commits
-        nix-eval-time
+        nfu
+        ngc
+        ngeneration
         nix-eval-flamegraph
+        nix-eval-time
+        nix-init'
+        nixpkgs-commits
+        nixpkgs-review'
+        nr
+        nrepl
         pkgs-list
       ]
       ++ (with pkgs.custom; [
         nattr
-        ynattr
+        ndepends
+        nlocate-lib
+        nsh
         nsymlink
         ntv
-        nlocate-lib
-        ndepends
+        ynattr
       ]);
 
       custom.persist = {

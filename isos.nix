@@ -63,6 +63,7 @@ let
                   moor
                   nattr
                   ndepends
+                  nsh
                   neovim-iynaix
                   nwhich
                   ripgrep

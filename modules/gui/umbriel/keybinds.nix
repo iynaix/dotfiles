@@ -58,15 +58,15 @@
 
               # audio buttons
               "XF86AudioLowerVolume" = {
-                action = "spawn pamixer -d 5";
+                action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
                 allow_when_locked = true;
               };
               "XF86AudioRaiseVolume" = {
-                action = "spawn pamixer -i 5";
+                action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+";
                 allow_when_locked = true;
               };
               "XF86AudioMute" = {
-                action = "spawn pamixer -t";
+                action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
                 allow_when_locked = true;
               };
             }

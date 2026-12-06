@@ -674,7 +674,6 @@ dependencies = [
  "jiff",
  "serde",
  "serde_json",
- "wallust_themes",
 ]
 
 [[package]]
@@ -2221,16 +2220,6 @@ dependencies = [
  "serde_json",
  "toml",
  "whoami",
-]
-
-[[package]]
-name = "wallust_themes"
-version = "1.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e997c4b9815caad2bf32234f03c3b001d788fe65e38f48a53c53ed2bac847b8"
-dependencies = [
- "serde",
- "serde_json",
 ]
 
 [[package]]

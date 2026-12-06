@@ -90,7 +90,6 @@ in
   };
 
   environment.systemPackages = with pkgs; [
-    pamixer
     pavucontrol
     toggle-speaker
     (pkgs.makeDesktopItem {
