@@ -63,9 +63,9 @@
     "type": "github",
     "owner": "fzakaria",
     "repo": "nixpkgs-multiverse",
-    "rev": "93e8c9194b492ad752de92f9f32fc364e051db65",
-    "narHash": "sha256-KeWjz830XYrX5y/p2mGfqN2ntgPzhizi7FDpKh9RFGs=",
-    "lastModified": 1796363139,
+    "rev": "d768680cbac0a7d2b975b118f92c84405daf6297",
+    "narHash": "sha256-0mWV5QVVdLoPOOl2ht9EWb88iXlTUFHM498M0xMV988=",
+    "lastModified": 1796479341,
     "public": true
   },
   "nix-index-database": {
@@ -162,9 +162,9 @@
     "type": "github",
     "owner": "BirdeeHub",
     "repo": "nix-wrapper-modules",
-    "rev": "435c4e34a9408a7d07dc9704f92ebea82b17862f",
-    "narHash": "sha256-pXv3E8ei4Hsd1l3NottmyyRiLNwCrBXjzN39jmhu2Ms=",
-    "lastModified": 1796137493,
+    "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
+    "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
+    "lastModified": 1796515603,
     "public": true
   },
   "yt-dlp": {
