@@ -61,8 +61,7 @@
         gnupg.sshKeyPaths = [ ];
         age = {
           # NOTE: paths from persist are used so they exist before impermanence kicks in
-          sshKeyPaths = [ "/persist/home/${user}/.ssh/id_ed25519" ];
-          keyFile = "/persist/home/${user}/.config/sops/age/keys.txt";
+          keyFile = "/persist/home/${user}/.config/sops/age/keys-pq.txt";
           # This will generate a new key if the key specified above does not exist
           generateKey = false;
         };
