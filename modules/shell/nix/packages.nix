@@ -286,13 +286,15 @@
             exit 1
           fi
 
-          installables=""
+          installables=()
           for pkg in "$@"; do
             case "$pkg" in
-              *:*) installables="$installables $pkg" ;;
-              *)   installables="$installables nixpkgs#$pkg" ;;
+              *#*) installables+=("$pkg") ;;
+              *)   installables+=("nixpkgs#$pkg") ;;
             esac
           done
+
+          exec nix shell "''${installables[@]}"
         '';
       };
 

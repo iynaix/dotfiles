@@ -11,10 +11,10 @@
   sops.secrets.github_token.owner = user;
 
   nixpkgs.overlays = [
-    (_: prev: {
+    (final: prev: {
       # wrap gh to set GITHUB_TOKEN
       gh = inputs.wrappers.lib.wrapPackage {
-        pkgs = prev;
+        pkgs = final;
         package = prev.gh;
         env.GH_CONFIG_DIR = pkgs.writeTextDir "/config.yml" (lib.strings.toJSON { version = 1; });
         runShell = [

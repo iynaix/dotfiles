@@ -44,6 +44,8 @@
 
       networking.hostId = "17521d0b"; # required for zfs
 
+      security.yubikeyOnlyAuth = false;
+
       # larger runtime directory size to not run out of ram while building
       # https://discourse.nixos.org/t/run-usr-id-is-too-small/4842
       services.logind.settings.Login = {

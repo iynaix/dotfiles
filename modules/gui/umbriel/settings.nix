@@ -281,7 +281,6 @@
                 mouse = {
                   # accel_profile = "flat"       # omitted preserves the device's libinput default
                   sensitivity = 0.0; # pointer speed, -1.0 to 1.0
-                  scroll_wheel_step = 60; # 1-1000
                   # Override only the listed settings for an exact, case-sensitive device name.
                   # Applies per device kind: layout, variant, options, repeat_rate, and
                   # repeat_delay to keyboards; tap and disable_while_typing to touchpads;

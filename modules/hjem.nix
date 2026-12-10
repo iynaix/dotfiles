@@ -23,6 +23,7 @@
           ];
 
         hjem = {
+          linker = null;
           # thanks for not fucking wasting my time
           clobberByDefault = true;
         };

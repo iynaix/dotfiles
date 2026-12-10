@@ -88,10 +88,8 @@
             # }
           ];
         };
-        security = {
-          lock.enable = false;
-          yubikeyOnlyAuth = true;
-        };
+
+        security.lock.enable = false;
 
         programs = {
           btop.settings = {

@@ -3,6 +3,7 @@
   config,
   lib,
   pkgs,
+  tags,
   user,
   ...
 }:
@@ -10,7 +11,7 @@
   options.custom = {
     security = {
       yubikeyOnlyAuth = lib.mkEnableOption "yubikey only, disables unix auth entirely" // {
-        default = false;
+        default = !(builtins.elem "vm" tags); # disable for VMs
       };
     };
   };
@@ -56,11 +57,11 @@
           };
         };
 
-      programs.yubikey-touch-detector = {
-        enable = true;
-        libnotify = true;
-        unixSocket = true;
-      };
+      # programs.yubikey-touch-detector = {
+      #   enable = true;
+      #   libnotify = true;
+      #   unixSocket = true;
+      # };
 
       custom.persist.home = {
         directories = [ ".config/Yubico" ];
