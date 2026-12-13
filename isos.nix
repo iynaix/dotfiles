@@ -124,6 +124,9 @@ let
               nh.enable = true;
             };
 
+            # pretty boot
+            services.bootvine.enable = true;
+
             # bye bye xterm
             services.xserver.excludePackages = [ pkgs.xterm ];
 

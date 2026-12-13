@@ -11,13 +11,6 @@ patcher.patch unpatchedInputs {
   nixpkgs = [
     # always allow unfree, i dgaf
     ./patches/allow-unfree.patch
-
-    # nixos/noctalia-greeter: support autologin
-    # https://github.com/NixOS/nixpkgs/pull/560780
-    (patcher.fetchpatch {
-      url = "https://github.com/NixOS/nixpkgs/commit/477a86df848b03eef447a06f0fd505ed2f10375d.patch";
-      hash = "sha256-GeCd7EPZwvP79tc9Ss2hD/WIOfq/7XSo27WLn/z+2HQ=";
-    })
   ];
 
   wrappers = [

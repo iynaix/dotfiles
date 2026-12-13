@@ -29,8 +29,8 @@ flake-parts = "flake-parts"
 [inputs.nixpkgs]
 url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst"
 
-[inputs.multiverse]
-url = "github:fzakaria/nixpkgs-multiverse"
+# [inputs.multiverse]
+# url = "github:fzakaria/nixpkgs-multiverse"
 
 [inputs.systems]
 url = "github:nix-systems/default"

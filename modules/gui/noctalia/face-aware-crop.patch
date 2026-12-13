@@ -1,23 +1,19 @@
-From 7da705824708b81e0b26a2f6d5a3376bd08e5c17 Mon Sep 17 00:00:00 2001
-From: Lin Xianyi <iynaix@gmail.com>
-Date: Thu, 9 Jul 2026 18:33:13 +0800
-Subject: [PATCH] Add support for face-aware crop per monitor
-
----
- src/config/config_overrides.cpp | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
-
 diff --git a/src/config/config_overrides.cpp b/src/config/config_overrides.cpp
-index b87defb7b..658ba1a69 100644
+index c78354647..98ecd7e11 100644
 --- a/src/config/config_overrides.cpp
 +++ b/src/config/config_overrides.cpp
-@@ -1836,11 +1836,22 @@ std::string ConfigService::getWallpaperPath(const std::string& connectorName) co
-   if (const std::string bundled = firstRunWallpaperPath(); !bundled.empty()) {
+@@ -2220,11 +2220,26 @@ std::string ConfigService::getWallpaperPath(const std::string& connectorName) co
+   if (const std::string bundled = fallbackWallpaperPath(); !bundled.empty()) {
      return bundled;
    }
 -  auto it = m_monitorWallpaperPaths.find(connectorName);
 -  if (it != m_monitorWallpaperPaths.end()) {
 -    return it->second;
++  if (auto it = m_resizedCache.find(connectorName);
++      it != m_resizedCache.end() && it->second.first == m_defaultWallpaperPath) {
++    return it->second.second;
+   }
+-  return m_defaultWallpaperPath;
 +
 +  // files must not already exist on disk to be used by noctalia
 +  std::filesystem::path inputPath(m_defaultWallpaperPath);
@@ -27,17 +23,24 @@ index b87defb7b..658ba1a69 100644
 +  std::string cmd =
 +      "wallpaper resize --monitor \"" + connectorName + "\" \"" + m_defaultWallpaperPath + "\" \"" + outputPath + "\"";
 +
-+  int result = std::system(cmd.c_str());
-+  if (result != 0) {
++  if (std::system(cmd.c_str()) != 0) {
 +    kLog.error("Error cropping {} for {}", m_defaultWallpaperPath, connectorName);
-+    return m_defaultWallpaperPath;
-   }
--  return m_defaultWallpaperPath;
++    outputPath = m_defaultWallpaperPath; // cache failures too, so they don't retry on every call
++  }
 +
++  m_resizedCache[connectorName] = {m_defaultWallpaperPath, outputPath};
 +  return outputPath;
  }
  
  std::string ConfigService::getDefaultWallpaperPath() const {
--- 
-2.54.0
-
+diff --git a/src/config/config_service.h b/src/config/config_service.h
+index 54e704fb4..4cc87c2a7 100644
+--- a/src/config/config_service.h
++++ b/src/config/config_service.h
+@@ -328,4 +328,6 @@ private:
+     std::string label;
+   };
+   std::vector<ReloadSubscriber> m_reloadCallbacks;
++
++  mutable std::unordered_map<std::string, std::pair<std::string, std::string>> m_resizedCache;
+ };

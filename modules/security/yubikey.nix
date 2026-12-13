@@ -10,15 +10,17 @@
 {
   options.custom = {
     security = {
-      yubikeyOnlyAuth = lib.mkEnableOption "yubikey only, disables unix auth entirely" // {
-        default = !(builtins.elem "vm" tags); # disable for VMs
+      yubikey = {
+        unixAuth = lib.mkEnableOption "yubikey only, disables unix auth entirely" // {
+          default = !(builtins.elem "vm" tags); # disable for VMs
+        };
       };
     };
   };
 
   config =
     let
-      inherit (config.custom.security) yubikeyOnlyAuth;
+      yubikeyOnlyAuth = config.custom.security.yubikey.unixAuth;
     in
     {
       # setup keys for sudo / run0
@@ -57,11 +59,11 @@
           };
         };
 
-      # programs.yubikey-touch-detector = {
-      #   enable = true;
-      #   libnotify = true;
-      #   unixSocket = true;
-      # };
+      programs.yubikey-touch-detector = {
+        enable = true;
+        libnotify = true;
+        unixSocket = true;
+      };
 
       custom.persist.home = {
         directories = [ ".config/Yubico" ];

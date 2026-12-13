@@ -10,23 +10,6 @@
       noctalia = inputs.wrappers.wrappers.noctalia.wrap (
         { config, ... }: {
           inherit pkgs;
-          package = pkgs.noctalia.overrideAttrs (o: {
-            # skip building tests
-            mesonFlags = (o.mesonFlags or [ ]) ++ [ (lib.mesonEnable "tests" false) ];
-
-            patches = (o.patches or [ ]) ++ [
-              ./face-aware-crop.patch
-              # prevent warning about ~/.config/umbriel/config.toml not existing
-              ./umbriel-template-no-apply.patch
-            ];
-
-            nativeBuildInputs = o.nativeBuildInputs ++ [ pkgs.wrapGAppsHook3 ];
-
-            buildInputs = o.buildInputs ++ [
-              pkgs.dconf
-              pkgs.gsettings-desktop-schemas
-            ];
-          });
           settings = fromTOML (builtins.readFile ./noctalia.toml);
 
           drv.installPhase = ''
@@ -63,6 +46,24 @@
         programs.noctalia = {
           enable = true;
           package = pkgs.custom.noctalia.wrap {
+            package = pkgs.noctalia.overrideAttrs (o: {
+              # skip building tests
+              mesonFlags = (o.mesonFlags or [ ]) ++ [ (lib.mesonEnable "tests" false) ];
+
+              patches = (o.patches or [ ]) ++ [
+                ./face-aware-crop.patch
+                # prevent warning about ~/.config/umbriel/config.toml not existing
+                ./umbriel-template-no-apply.patch
+              ];
+
+              # nativeBuildInputs = o.nativeBuildInputs ++ [ pkgs.wrapGAppsHook3 ];
+              #
+              # buildInputs = o.buildInputs ++ [
+              #   pkgs.dconf
+              #   pkgs.gsettings-desktop-schemas
+              # ];
+            });
+
             settings = lib.mkMerge [
               config.custom.programs.noctalia.settings
               { theme.templates.user = config.custom.programs.noctalia.user-templates; }
