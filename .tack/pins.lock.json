@@ -118,11 +118,11 @@
   },
   "scalpel": {
     "type": "fixed",
-    "url": "https://github.com/scalpelpoe/scalpel/releases/download/v1.0.9/Scalpel.AppImage",
-    "sha256": "sha256-1sXuDY2JUXpP+Gypy4KHcIsHhdnaJbni2ToyacsMF0Q=",
+    "url": "https://github.com/scalpelpoe/scalpel/releases/download/v1.0.8/Scalpel.AppImage",
+    "sha256": "sha256-ivkhbuKkRAP6Mb9REeyIszn4WKsmQypPHQeB9YZXhOA=",
     "unpack": "file",
-    "tag": "v1.0.9",
-    "version": "1.0.9"
+    "tag": "v1.0.8",
+    "version": "1.0.8"
   },
   "sops-nix": {
     "type": "github",
