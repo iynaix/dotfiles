@@ -6,7 +6,7 @@
       pkgs,
       ...
     }:
-    rec {
+    {
       difftastic = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.difftastic;
@@ -27,10 +27,6 @@
         in
         {
           inherit pkgs;
-          runtimePkgs = [
-            difftastic
-            pkgs.lazygit
-          ];
           settings = {
             init = {
               defaultBranch = "main";
@@ -117,6 +113,7 @@
 
   config =
     {
+      config,
       lib,
       pkgs,
       user,
@@ -125,6 +122,7 @@
     let
       # checkout main / master, whichever exists
       gmain = pkgs.writeShellApplication {
+        runtimeInputs = [ config.programs.git.package ];
         name = "gmain";
         text = /* sh */ ''
           if git show-ref --verify --quiet refs/heads/master; then
@@ -139,6 +137,7 @@
       # create a new branch and push it to origin
       gbc = pkgs.writeShellApplication {
         name = "gbc";
+        runtimeInputs = [ config.programs.git.package ];
         text = /* sh */ ''
           if [ "$#" -eq 0 ]; then
               echo "No branch specified."
@@ -152,6 +151,7 @@
       # delete a remote branch
       grd = lib.custom.writeShellApplicationCompletions pkgs {
         name = "grd";
+        runtimeInputs = [ config.programs.git.package ];
         text = /* sh */ ''
           if [ "$#" -eq 0 ]; then
               echo "No branch specified."
@@ -175,6 +175,7 @@
       # 2nd argument is target path and subsequent arguments are passed through
       grg = pkgs.writeShellApplication {
         name = "grg";
+        runtimeInputs = [ config.programs.git.package ];
         text = /* sh */ ''
           if [ "$#" -eq 0 ]; then
               echo "No query specified."
@@ -188,12 +189,14 @@
       gsync = pkgs.writeShellApplication {
         name = "gsync";
         runtimeInputs = [
-          pkgs.gh
+          config.programs.git.package
           gmain
         ];
         text = /* sh */ ''
-          REPO_NAME=$(basename "$(git rev-parse --show-toplevel)")
           BRANCH="''${1:-}"
+          if [ -z "$BRANCH" ]; then
+            BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+          fi
           if [ -z "$BRANCH" ]; then
             if git show-ref --verify --quiet refs/heads/master; then
                 BRANCH="master"
@@ -203,10 +206,11 @@
           fi
 
           # check if repo is forked and sync with upstream if it is
-          if gh repo view "iynaix/$REPO_NAME" >/dev/null 2>&1; then
-              gh repo sync "iynaix/$REPO_NAME" -b "$BRANCH"
+          if git remote get-url upstream >/dev/null 2>&1; then
+              git fetch upstream "$BRANCH"
+              git push origin "upstream/''${BRANCH}:refs/heads/''${BRANCH}"
           fi
-          git pull origin "$BRANCH"
+          git pull --ff-only origin "$BRANCH"
         '';
       };
     in
@@ -235,7 +239,6 @@
 
       # extra git functions
       environment.systemPackages = [
-        pkgs.custom.difftastic
         gmain
         gbc
         grd

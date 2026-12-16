@@ -42,14 +42,14 @@
       xdg = {
         mime = {
           defaultApplications = {
-            "text/plain" = "nvim.desktop";
-            "text/markdown" = "nvim.desktop";
-            "text/x-nix" = "nvim.desktop";
-            "application/x-shellscript" = "nvim.desktop";
-            "application/xml" = "nvim.desktop";
+            "text/plain" = "org.neovim.nvim.desktop";
+            "text/markdown" = "org.neovim.nvim.desktop";
+            "text/x-nix" = "org.neovim.nvim.desktop";
+            "application/x-shellscript" = "org.neovim.nvim.desktop";
+            "application/xml" = "org.neovim.nvim.desktop";
           };
           addedAssociations = {
-            "text/csv" = "nvim.desktop";
+            "text/csv" = "org.neovim.nvim.desktop";
           };
         };
       };

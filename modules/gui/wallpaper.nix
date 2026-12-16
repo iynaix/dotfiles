@@ -40,7 +40,10 @@
       # rclip
       {
         environment = {
-          systemPackages = [ pkgs.rclip ];
+          systemPackages =
+            assert lib.assertMsg (lib.versionOlder pkgs.rustc.version "1.100.1")
+              "Update nixpkgs' rclip to 5.0 using rust";
+            [ pkgs.rclip ];
 
           shellAliases = {
             wallrg = "wallpaper search -t 50";

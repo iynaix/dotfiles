@@ -69,6 +69,7 @@
           };
           nix_shell = {
             format = "[$symbol]($style) ";
+            heuristic = true; # detect nix3 style "nix shell"
             symbol = "";
             style = "bright-magenta";
           };

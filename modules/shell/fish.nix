@@ -29,7 +29,9 @@
 
         runtimePkgs =
           (with self.packages.${system}; [
-            bat # includes batman
+            bat
+            batman
+            difftastic
             eza
             tree
             git
@@ -40,6 +42,7 @@
             yazi
           ])
           ++ [
+            pkgs.lazygit
             pkgs.zoxide
           ];
 

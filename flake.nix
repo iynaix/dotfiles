@@ -128,5 +128,7 @@
           };
         }
       );
+
+      templates = import ./templates;
     };
 }

@@ -1,7 +1,7 @@
 {
   packages =
     { inputs, pkgs, ... }:
-    rec {
+    {
       bat = inputs.wrappers.lib.wrapPackage {
         inherit pkgs;
         package = pkgs.bat;
@@ -9,10 +9,6 @@
           "--theme" = "base16";
           "--style" = "grid";
         };
-
-        runtimePkgs = [
-          batman
-        ];
 
         passthru = {
           shellAliases = {
@@ -52,11 +48,6 @@
   config =
     { lib, pkgs, ... }:
     {
-      environment.systemPackages = with pkgs.custom; [
-        bat
-        batman
-      ];
-
       custom.programs.print-config = {
         bat = /* sh */ ''moor --lang sh "${lib.getExe pkgs.custom.bat}"'';
       };

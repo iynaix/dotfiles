@@ -56,9 +56,6 @@
         defaultSopsFile = ../hosts/secrets.json;
         useSystemdActivation = true;
 
-        # use full path to persist as the secrets activation script runs at the start
-        # of stage 2 boot before impermanence
-        gnupg.sshKeyPaths = [ ];
         age = {
           # NOTE: paths from persist are used so they exist before impermanence kicks in
           keyFile = "/persist/home/${user}/.config/sops/age/keys-pq.txt";
@@ -69,9 +66,12 @@
 
       users.users.${user}.extraGroups = [ config.users.groups.keys.name ];
 
-      environment.systemPackages = [
-        install-remote-secrets
-      ];
+      environment = {
+        sessionVariables.SOPS_AGE_KEY_FILE = config.sops.age.keyFile;
+        systemPackages = [
+          install-remote-secrets
+        ];
+      };
 
       custom.persist.home = {
         directories = [ ".config/sops" ];
