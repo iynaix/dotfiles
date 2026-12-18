@@ -75,7 +75,7 @@ cleanup() {
 }
 
 setup_luks_with_yubikey() {
-    # see modules/luks.nix for the nix config for LUKS
+    # see modules/security/luks.nix for the nix config for LUKS
     cat << 'EOF'
 LUKS must also be enabled within host config with
 "boot.initrd.luks.devices.cryptroot = { ... }"
@@ -176,7 +176,7 @@ Introduction
 
 # NOTE: during rebuild, there will be warnings about setting multiple password options, this is expected :(
 # (https://github.com/NixOS/nixpkgs/pull/287506#issuecomment-1950958990)
-# see modules/users.nix for a fix to silence the warnings
+# see modules/security/users.nix for a fix to silence the warnings
 
 # in a vm, special case
 if [[ -b "/dev/vda" ]]; then

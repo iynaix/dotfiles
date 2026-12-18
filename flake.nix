@@ -82,16 +82,30 @@
           "vm"
         ]);
 
-        vm-wm = mkHost "vm" (mkHostInfo [
-          "gui"
-          "wm"
-          "vm"
-        ]);
-
         # vm versions of main hosts
-        desktop-vm = mkHost "desktop" (addTags hostInfo.desktop [ "vm" ]);
-        framework-vm = mkHost "framework" (addTags hostInfo.framework [ "vm" ]);
-        xps-vm = mkHost "xps" (addTags hostInfo.xps [ "vm" ]);
+        desktop-vm = mkHost "desktop" (
+          addTags hostInfo.desktop [
+            "vm"
+            "initial"
+          ]
+        );
+        framework-vm = mkHost "framework" (
+          addTags hostInfo.framework [
+            "vm"
+            "initial"
+          ]
+        );
+        xps-vm = mkHost "xps" (
+          addTags hostInfo.xps [
+            "vm"
+            "initial"
+          ]
+        );
+
+        # initial versions of main hosts
+        desktop-initial = mkHost "desktop" (addTags hostInfo.desktop [ "initial" ]);
+        framework-initial = mkHost "framework" (addTags hostInfo.framework [ "initial" ]);
+        xps-initial = mkHost "xps" (addTags hostInfo.xps [ "initial" ]);
       }
       # build with nbuild-iso
       // (import ./isos.nix { inherit inputs lib self; });
