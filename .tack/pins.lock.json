@@ -45,9 +45,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
-    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
-    "lastModified": 1797214812,
+    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
+    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
+    "lastModified": 1797908924,
     "public": true
   },
   "lamina": {
@@ -72,9 +72,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "30df15cf202a5afb53eb10139ae6b8dc7ab2c920",
-    "narHash": "sha256-9IrIkP24q8lL2Qz/8d5hYRzlhDS9XdkPXGpvbwTc368=",
-    "lastModified": 1797081500,
+    "rev": "a0cca0b566343d6e5c76ad8c1a1b1e768b72b5cb",
+    "narHash": "sha256-cTXYf3vrET1tdazd6alHm7/BD+uv3P1EQyZPnpH+RC4=",
+    "lastModified": 1797885235,
     "public": true
   },
   "nixpkgs": {

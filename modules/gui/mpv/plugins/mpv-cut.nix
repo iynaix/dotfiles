@@ -39,6 +39,5 @@
     in
     {
       mpv-cut = pkgs.callPackage drv { };
-
     };
 }

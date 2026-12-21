@@ -106,6 +106,10 @@
             "Alt+right" = "ignore";
             "Alt+up" = "ignore";
             "Alt+down" = "ignore";
+
+            "Shift+LEFT" = "playlist-prev";
+            "Shift+RIGHT" = "playlist-next";
+            "Enter" = "ignore"; # defaults to playlist-next
           };
           "mpv.conf".content = renderOptions {
             # recommended mpv settings can be referenced here:
@@ -121,6 +125,9 @@
             vo = "gpu-next";
             gpu-api = "vulkan";
             hwdec-codecs = "all";
+
+            autocreate-playlist = "same"; # for next and prev file
+            loop-playlist = "inf"; # go from last item back to first
 
             # forces showing subtitles while seeking through the video
             demuxer-mkv-subtitle-preroll = true;
@@ -159,7 +166,6 @@
             ])
             ++ (with self.packages.${system}; [
               mpv-deletefile
-              mpv-nextfile
               mpv-subsearch
             ]);
         }
@@ -193,7 +199,7 @@
             ontop_button = false; # pin button
             osc_on_seek = false;
             osc_on_start = false;
-            playlist_button = false;
+            playlist_button = true;
             screenshot_button = false;
             seekbar_height = "small";
             seek_handle_color = "#FFFFFF";
@@ -218,6 +224,18 @@
               '';
             })
           ];
+        }
+
+        # download subtitles
+        {
+          scripts = [
+            self.packages.${system}.mpv-jamak
+          ];
+
+          "mpv.conf".content = renderOptions {
+            # smaller font size for menus
+            script-opts-append = "console-font_size=16";
+          };
         }
 
         # sub-select settings
@@ -263,7 +281,7 @@
         {
           scripts = with pkgs.mpvScripts; [
             smartskip
-            sponsorblock
+            sponsorblock-minimal
           ];
 
           configDir."script-opts/SmartSkip.conf".content = renderScriptOptions {
