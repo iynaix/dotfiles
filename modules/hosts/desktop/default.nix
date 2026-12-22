@@ -89,7 +89,10 @@
           ];
         };
 
-        security.lock.enable = false;
+        security = {
+          lock.enable = false;
+          yubikey.autologin = false;
+        };
 
         programs = {
           btop.settings = {
@@ -114,8 +117,6 @@
       boot.zfs.requestEncryptionCredentials = lib.mkForce false;
 
       services = {
-        displayManager.defaultSession = "umbriel";
-
         pipewire = {
           wireplumber.extraConfig = {
             "99-disable-devices" = {

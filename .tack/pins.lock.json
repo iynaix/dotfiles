@@ -72,9 +72,9 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixos-hardware",
-    "rev": "a0cca0b566343d6e5c76ad8c1a1b1e768b72b5cb",
-    "narHash": "sha256-cTXYf3vrET1tdazd6alHm7/BD+uv3P1EQyZPnpH+RC4=",
-    "lastModified": 1797885235,
+    "rev": "aad6797258890a23f1199530403b552d09c75ac6",
+    "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
+    "lastModified": 1797933450,
     "public": true
   },
   "nixpkgs": {

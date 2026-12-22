@@ -14,7 +14,7 @@ let
     paths:
     assert (
       lib.assertMsg (
-        !lib.any (p: lib.hasPrefix "/home/" (if lib.isAttrs p then p.file else p)) paths
+        !lib.any (p: lib.hasPrefix "/home/" (if lib.isAttrs p then (p.file or p.directory) else p)) paths
       ) "/home used in a root persist!"
     );
     paths;

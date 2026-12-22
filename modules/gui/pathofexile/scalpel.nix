@@ -40,6 +40,8 @@
       scalpel = pkgs.callPackage drv { };
     };
 
+  hosts = [ "desktop" ];
+
   config = { pkgs, ... }: {
     environment.systemPackages = [
       pkgs.custom.scalpel
