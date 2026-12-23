@@ -48,6 +48,10 @@
             u2f.enable = true;
             unixAuth = false;
           };
+          greetd = {
+            u2f.enable = true;
+            unixAuth = false;
+          };
           # alternative for using run0 instead of sudo
           polkit-1 = {
             u2f.enable = true;
