@@ -1,0 +1,40 @@
+schema_version = 1
+
+[browser]
+always_show_status_bar = true
+background_opacity = 0.9
+chooser_show_preview = true
+chooser_sort_by = "modified"
+chooser_sort_descending = true
+chooser_start_folder = "last"
+column_order = [
+    "size",
+    "type",
+    "modified",
+    "accessed",
+    "created",
+    "owner",
+    "group",
+    "permissions",
+    "location",
+    "items",
+]
+date_format = "friendly"
+expandable_folders = true
+filename_truncation = "end"
+list_icon_size = 20
+operations_button = "busy"
+remember_folder_views = true
+remember_recent = false
+restore_last_window = true
+show_hidden = true
+show_new_folder_button = false
+show_parent_button = false
+show_preview = false
+show_recent = false
+show_search_field = false
+show_sidebar_button = false
+show_sort_button = false
+show_view_switch = false
+sort_by = "modified"
+sort_descending = true

@@ -55,13 +55,6 @@
                 # prevent warning about ~/.config/umbriel/config.toml not existing
                 ./umbriel-template-no-apply.patch
               ];
-
-              # nativeBuildInputs = o.nativeBuildInputs ++ [ pkgs.wrapGAppsHook3 ];
-              #
-              # buildInputs = o.buildInputs ++ [
-              #   pkgs.dconf
-              #   pkgs.gsettings-desktop-schemas
-              # ];
             });
 
             settings = lib.mkMerge [

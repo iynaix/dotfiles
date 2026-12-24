@@ -65,6 +65,9 @@ url = "github:iynaix/wfetch"
 [inputs.lamina]
 url = "github:iynaix/lamina"
 
+[inputs.luciole]
+url = "github:noctalia-dev/luciole"
+
 [inputs.rusty-path-of-building]
 url = "github:meehl/rusty-path-of-building"
 type = "fetch"

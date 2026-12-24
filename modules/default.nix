@@ -16,7 +16,6 @@
   config = {
     # automount disks
     programs.dconf.enable = true;
-    services.gvfs.enable = true;
 
     # create symlink to dotfiles from /etc/nixos
     custom.symlinks = {

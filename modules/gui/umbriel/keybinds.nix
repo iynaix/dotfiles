@@ -20,7 +20,7 @@
               "Mod+Return" = "spawn kitty";
               "Mod+Shift+Return" = "spawn noctalia msg panel-toggle launcher";
 
-              "Mod+E" = "spawn nemo /home/${user}/Downloads";
+              "Mod+E" = "spawn luciole";
               "Mod+Shift+E" = "spawn ${termExec "yazi /home/${user}/Downloads"}";
 
               "Mod+W" = "spawn helium --profile-directory=Default";

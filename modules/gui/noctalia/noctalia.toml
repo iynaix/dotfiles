@@ -148,7 +148,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
-builtin_ids = ["btop", "cava", "kitty", "umbriel"]
+builtin_ids = ["btop", "cava", "kitty", "luciole", "umbriel"]
 community_ids = ["yazi", "zathura"]
 
 [wallpaper]

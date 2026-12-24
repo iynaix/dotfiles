@@ -34,9 +34,8 @@
 
         # file manager
         {
-          match.app_id = "nemo";
-          # NOTE: nemo seems ignore --class and --name flags?
-          spawn = "nemo";
+          match.app_id = "dev.noctalia.luciole";
+          spawn = "luciole";
           workspace = 4;
         }
 

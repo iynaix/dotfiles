@@ -4,6 +4,7 @@
     "helium": "https://github.com/imputnet/helium-linux/releases/download/{version}/helium-{version}-x86_64.AppImage",
     "hjem": "github:feel-co/hjem",
     "lamina": "github:iynaix/lamina",
+    "luciole": "github:noctalia-dev/luciole",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixos-hardware": "github:NixOS/nixos-hardware",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst",
@@ -57,6 +58,15 @@
     "rev": "b252bfc72df186e759c5f23a12144d19f237d3f4",
     "narHash": "sha256-KgShHnyxh05VSHK4vinMFyGYsGXqo8LauRbBY+s1zEQ=",
     "lastModified": 1796954801,
+    "public": true
+  },
+  "luciole": {
+    "type": "github",
+    "owner": "noctalia-dev",
+    "repo": "luciole",
+    "rev": "a464c8ffe9d1814eccd499f53a93901bef4ddc02",
+    "narHash": "sha256-kaAXKUAAtqNYkIb3HJeMvbA5V65EkLpBl/z9vE4rkoo=",
+    "lastModified": 1798147730,
     "public": true
   },
   "nix-index-database": {
@@ -153,9 +163,9 @@
     "type": "github",
     "owner": "BirdeeHub",
     "repo": "nix-wrapper-modules",
-    "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
-    "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
-    "lastModified": 1797338853,
+    "rev": "2ac9c9b15beda6f7c003085f0995b1e284719c5e",
+    "narHash": "sha256-jcom32oI6jrCPCFiPvwkhkBRMxF5Y+fBmt5sm1suTZM=",
+    "lastModified": 1798158534,
     "public": true
   },
   "yt-dlp": {
