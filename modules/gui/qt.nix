@@ -78,7 +78,6 @@
         let
           defaultFont = "${config.custom.gtk.font.name},${toString config.custom.gtk.font.size}";
           createQtctConf = filename: font: {
-            # dummy values so noctalia doesn't complain
             input_path = pkgs.writeText filename (
               lib.generators.toINI { } {
                 Appearance = {
