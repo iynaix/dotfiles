@@ -220,7 +220,7 @@ impl WallInfo {
     }
 }
 
-pub fn history() -> Result<Vec<(PathBuf, jiff::Zoned)>> {
+pub fn history() -> Result<Vec<(PathBuf, jiff::ZonedDateTime)>> {
     let Ok(history_csv) = std::fs::File::open(full_path("~/Pictures/wallpapers_history.csv"))
     else {
         return Ok(Vec::new());
@@ -250,7 +250,7 @@ pub fn history() -> Result<Vec<(PathBuf, jiff::Zoned)>> {
 
             jiff::fmt::strtime::parse("%Y-%m-%dT%H:%M:%S%:z", dt_str)
                 .ok()?
-                .to_zoned()
+                .to_zoned_datetime()
                 .ok()
                 .map(|dt| (dir().join(fname), dt))
         })

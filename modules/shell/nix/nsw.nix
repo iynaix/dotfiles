@@ -100,9 +100,38 @@
           nsw
         ];
         text = /* sh */ ''
-          pushd ${dots} > /dev/null
-          tack update
-          nsw "$@"
+          tack_args=()
+          nsw_args=()
+
+          while [[ $# -gt 0 ]]; do
+            case "$1" in
+              --exclude)
+                if [[ $# -lt 2 ]]; then
+                  echo "Error: --exclude requires an argument" >&2
+                  exit 1
+                fi
+                tack_args+=("$1" "$2")
+                shift 2
+                ;;
+              --exclude=*)
+                tack_args+=("$1")
+                shift
+                ;;
+              --)
+                shift
+                nsw_args+=("$@")
+                break
+                ;;
+              *)
+                nsw_args+=("$1")
+                shift
+                ;;
+            esac
+          done
+
+          pushd "${dots}" > /dev/null
+          tack update "''${tack_args[@]}"
+          nsw "''${nsw_args[@]}"
           popd > /dev/null
         '';
       };

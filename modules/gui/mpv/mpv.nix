@@ -281,7 +281,7 @@
         {
           scripts = with pkgs.mpvScripts; [
             smartskip
-            sponsorblock-minimal
+            sponsorblock
           ];
 
           configDir."script-opts/SmartSkip.conf".content = renderScriptOptions {

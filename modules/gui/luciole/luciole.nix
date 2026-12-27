@@ -19,6 +19,11 @@
               url = "https://github.com/iynaix/luciole/commit/c50757223693da603e8ab1bb954cb51a8681d58b.patch";
               hash = "sha256-SRikgYj2lt9fM47BR4qc73YB+kQSe82/zLQ/c7feiTg=";
             })
+            # feat(ui): add setting to undim hidden files
+            (pkgs.fetchpatch {
+              url = "https://github.com/noctalia-dev/luciole/commit/33d45b2690cb2fca76c8036e6df7df97c67c347a.patch";
+              hash = "sha256-1UVBhCXT1ZRliVqUnE/7vshU7ARVWifG6/wOkYGfJk4=";
+            })
           ];
         });
     in

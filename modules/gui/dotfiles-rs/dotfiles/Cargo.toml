@@ -22,5 +22,5 @@ serde_json.workspace = true
 [build-dependencies]
 clap.workspace = true
 clap_complete.workspace = true
-clap_mangen = "0.3.3"
+clap_mangen = "0.3.4"
 color-eyre.workspace = true

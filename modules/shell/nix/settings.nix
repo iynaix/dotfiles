@@ -110,6 +110,10 @@
         '';
       };
 
+    custom.symlinks = {
+      "/etc/nixos" = "/persist/home/${user}/projects/dotfiles";
+    };
+
     # setup github auth token for nix to use
     sops.secrets.nix_extra_config.owner = user;
 

@@ -14,8 +14,8 @@
 
     theme = {
       enable = true;
-      name = "tokyonight";
-      style = "night";
+      default = "tokyonight";
+      themes.tokyonight.enable = true;
     };
 
     extraPlugins = with pkgs.vimPlugins; {
